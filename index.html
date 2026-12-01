@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wetland Square Design Studio</title>
+  <meta name="description" content="Brand-aligned carousel, feed, and graphic design studio for Wetland Square Banjarmasin." />
+  <link rel="icon" type="image/png" href="assets/brand/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qTheme = params.get('theme');
+        var theme = (qTheme === 'light' || qTheme === 'dark') ? qTheme : null;
+        if (!theme) {
+          var saved = localStorage.getItem('wls.studio.theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        }
+        if (!theme) {
+          theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="studio-app">
+    <header id="topbar" class="studio-topbar" aria-label="Studio Toolbar"></header>
+    <div class="studio-main">
+      <aside id="leftDock" class="studio-left-dock" aria-label="Templates and Brand Assets"></aside>
+      <main id="stageWrap" class="studio-stage-wrap" aria-label="Design Stage">
+        <div id="stageViewport" class="stage-viewport"></div>
+        <section id="filmstrip" class="studio-filmstrip" aria-label="Slide Filmstrip"></section>
+      </main>
+      <aside id="rightInspector" class="studio-right-inspector" aria-label="Properties Inspector"></aside>
+    </div>
+  </div>
+
+  <div id="modalRoot" class="modal-root"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/brand-dna.js"></script>
+  <script src="js/assets-catalog.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
